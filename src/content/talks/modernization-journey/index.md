@@ -32,7 +32,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EbkIcah2dfJBsTxfG4_q0AABNMsRjZ112Y9H_BM7XDa6Hg?e=eT5oSD
+            https://files.davidwesst.com/talks/modernization-journey/INN-1224_TheModernizationJourneyTurningChallengesIntoTriumphs_FINAL.pdf
           type: slides
     - event: CANHEIT 2025
       start: 2025-06-16
@@ -41,7 +41,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EftE-UX7VKRKmZ_noB_g-BgB8padLZNnOk076IRtHgOVYQ?e=AAMz6i
+            https://files.davidwesst.com/talks/modernization-journey/CANHEIT2025_TheModernizationJourney.pdf
           type: slides
     - event: Prairie Dev Con 2025
       start: 2025-09-22
@@ -50,7 +50,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EYjrGkO2zNJEvviRJIZJOdYBGXKebeMh9hrx7lDxlUi8iQ?e=0agp7f
+            https://files.davidwesst.com/talks/modernization-journey/PrDC2025_TheModernizationJourney.pdf
           type: slides
     - event: CEUG 2025
       start: 2025-10-14
@@ -59,7 +59,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/Ed7YB2Ees8BNrow1BXWvN_8BAIAUs6SluEQc6nea5OfhwA?e=r0ZQO7
+            https://files.davidwesst.com/talks/modernization-journey/CEUG2025_TheModernizationJourney.pdf
           type: slides
 ---
 In this insightful session, we will uncover the wins and losses of modernizing. Delve into strategic insights and real-world experiences that enhance student engagement and maximize technology investments. Learn from pitfalls and success stories to navigate your modernization journey effectively. Whether you’re planning or already underway, join us to optimize your strategy for impactful results.

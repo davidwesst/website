@@ -36,7 +36,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://davidwesst-my.sharepoint.com/:b:/p/dw/IQDOK4PB2GHSSJPpOCo6lX9nAcvhF7Jp82IGlmM_WHWcAT0?e=s5f6cI
+            https://files.davidwesst.com/talks/a-guide-to-saas-ready-banner-customizations-in-2026/eLive2026_PLA-1455_AGuidetoSaaSReadyBannerCustomizationsin2026v2_final.pdf
           type: slides
     - event: CANHEIT 2026
       start: 2026-06-01
@@ -48,7 +48,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://davidwesst-my.sharepoint.com/:b:/p/dw/IQBMsledt6OESKDTokuOnYdRAd4xIRa37JWN8gjF3tMGsGw?e=IExSq1
+            https://files.davidwesst.com/talks/a-guide-to-saas-ready-banner-customizations-in-2026/CANHEIT2026_AGuidetoSaaSReadyBannerCustomizationsin2026.pdf
           type: slides
 ---
 Customization isn’t dead — it’s evolved. This strategy session shows developers, architects, and IT leaders how to make Ellucian Banner customizations SaaS-safe and governable. Learn the target architecture with Ellucian Ethos, operating model, guardrails, and decision frameworks — plus real examples from the University of Manitoba to replace DB tweaks with governed extensions and avoid shadow IT.
