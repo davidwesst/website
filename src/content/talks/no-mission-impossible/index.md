@@ -30,7 +30,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EUZTiEs1aQZChqdTs2MF6rQBW-3-CQn7IqeGf17N7Rqyew
+            https://files.davidwesst.com/talks/no-mission-impossible/COR1254_NoMissionImpossibleHowWeAchievedTheUnthinkableWithBanner_FINAL-2.pdf
           type: slides
 ---
 How do you upgrade a customized Banner SSB8 in record time and get ready for the cloud? With a lot of guts, grit, and humor. Jackson and David are here to tell you how. They have faced skeptics, challenges, and deadlines, but the key is to never give up. They rallied the campus community around the project’s vision and are making it happen. This is their story of turning the impossible into the incredible.

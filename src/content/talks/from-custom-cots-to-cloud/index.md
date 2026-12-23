@@ -17,19 +17,19 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EeFqE9LE8cdLp_6dbNgGeuMB_IfmCprX7WfFjdVRnxPdRg?e=Ef2fQ0
+            https://files.davidwesst.com/talks/from-custom-cots-to-cloud/From-COTS-to-Cloud-PrDC-2022-Regina-David-Wesst.pdf
           type: slides
     - event: Prairie Dev Con 2022 - Winnipeg
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EXtcLow_DvFIkdnZybxihNwBwmwDMH12sOB1dPh_cCW8kQ?e=uNKtGE
+            https://files.davidwesst.com/talks/from-custom-cots-to-cloud/From-COTS-to-Cloud-PrDC%202022-Winnipeg.pdf
           type: slides
     - event: Prairie Dev Con 2022 - Calgary
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/ESgKKdCTbYtPnf8O01KxPeYBLR9mAXOGBmxL_wVjKeDCiw?e=fGHWai
+            https://files.davidwesst.com/talks/from-custom-cots-to-cloud/From-COTS-to-Cloud-PrDC-2022-Calgary.pdf
           type: slides
 redirectFrom:
   - /talks/cots-to-cloud
