@@ -25,9 +25,9 @@ customData:
       end: 2026-09-22
       location: 'Winnipeg, MB, Canada'
       links:
-        - label: Slides (PDF)
+        - label: Slides (PPTX)
           url: >-
-            https://davidwesst-my.sharepoint.com/:p:/p/dw/IQBns_iJkE4lSp-xutvSs7JxAfrq3GHzW5LzRkDLOMiRWtU?e=vAAvJ5
+            https://files.davidwesst.com/talks/three-perspectives-on-ai/PrDC2026_WPG_Three-Perspectives-on-AI.pptx
           type: slides
 
 ---

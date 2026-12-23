@@ -18,20 +18,20 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EetsApOw78RKp7Dcw6iooHEBkKDAgJKeVH8Mx49RjfmdnA?e=LYVUd0
+            https://files.davidwesst.com/talks/is-ai-ready-to-take-over-the-world/hack-the-it-governance-matrix_prdc-regina-2023-1.pdf
           type: slides
     - event: Prairie Dev Con 2023 (Winnipeg)
       location: 'Winnipeg, MB, Canada'
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/Edr4NOY17KdCmwv_t28R82sBaRTe4AcD4_eFF16vCsCcew?e=0cBJcu
+            https://files.davidwesst.com/talks/is-ai-ready-to-take-over-the-world/hack-the-it-governance-matrix_prdc-winnipeg-2023-1.pdf
           type: slides
     - event: Informanix Discover 2023
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/EY0GOt7mEttPt7ACDuLfus0BG9s-q5WbMvOOF6VmYrjUOg?e=UMfFPr
+            https://files.davidwesst.com/talks/is-ai-ready-to-take-over-the-world/is-ai-ready-to-take-over-the-world_informanixdiscover-2023.pdf
           type: slides
 ---
 Are you ready for the AI revolution? This presentation will explore the current state of Artificial Intelligence (AI) and whether it's truly ready for the mainstream. We'll cover everything from the basics of AI to its potential impact on industries, job roles, and society as a whole. Whether you're an AI skeptic or enthusiast, this is your chance to join the conversation and share your thoughts on the future of AI in the world. Come ready to learn, debate, and have some fun!
