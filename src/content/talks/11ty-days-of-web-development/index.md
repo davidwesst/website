@@ -26,7 +26,7 @@ customData:
       links:
         - label: Slides (PDF)
           url: >-
-            https://cocobokostudios-my.sharepoint.com/:b:/p/david/ET7vD35_GCFIjYnF5ftZRlYBJJZLbRJyxjfQvn3pHdIyjg?e=i9FJIi
+            https://files.davidwesst.com/talks/11ty-days-of-web-development/FSMDec2024-11ty-days-of-web-development.pdf
           type: slides
         - label: Slides & Demo (GitHub)
           url: 'https://github.com/davidwesst/talk-11ty-days-of-webdev'
