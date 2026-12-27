@@ -1,6 +1,6 @@
 ---
 title: "The Legend of Zelda: Ocarina of Time (2026)"
-date: 2026-12-13
+date: 2026-12-28
 redirectFrom:
   - /blog/gamelog/the-legend-of-zelda-ocarina-of-time-2026/
 banner:
