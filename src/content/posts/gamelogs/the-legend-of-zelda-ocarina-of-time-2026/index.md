@@ -24,11 +24,15 @@ customData:
 
 I am old enough to be able to say that this is the second time that I have bought Ocarina of Time on launch day.
 
+<figure class="image-preview image-preview--right">
+
+[![Young Princess Zelda introduces herself in the castle courtyard.](./IMG_4014.jpeg)](./IMG_4014.jpeg)
+
+</figure>
+
 There is no doubt that Ocarina of Time deserves its place in video game history. So, how do you remake a game that so many literally consider one of the greatest of all time? How do you meet expectations that are already so high?
 
 It turns out that what you do is remake the game as it was originally designed so you don't ruin what most believe to be great.
-
-[![Young Princess Zelda introduces herself in the castle courtyard.](./IMG_4014.jpeg)](./IMG_4014.jpeg)
 
 ## What I Didn't Like
 
@@ -46,13 +50,17 @@ Not 100. But 99.
 
 Clearly, I'd either made an error or encountered one in the guides I'd read. After hours of working on it, I needed to start again and find the one I'd missed.
 
+<figure class="image-preview image-preview--left">
+
+[![Link holds up a golden Skulltula token as the game confirms he has collected all 100.](./IMG_4016.jpeg)](./IMG_4016.jpeg)
+
+</figure>
+
 Out of desperation, I looked into what this "Zelda Notes" thing was and whether it could help me through my darkest moment.
 
 And it did.
 
 Within minutes of enabling it, I managed to pinpoint which area had the skulltula I'd forgotten about. I went and gathered it to complete the collection.
-
-[![Link holds up a golden Skulltula token as the game confirms he has collected all 100.](./IMG_4016.jpeg)](./IMG_4016.jpeg)
 
 #### So What's the Problem?
 
@@ -94,9 +102,13 @@ But with Zelda Notes, I think I can finally tackle Breath of the Wild. I've _tri
 
 Although the original Ocarina of Time was and still is great, it doesn't reflect some of what we've learned from making 3D games over the past 20 years.
 
-Between the two control sticks (the Nintendo 64 had one) and the ability to cycle through items with the L and R buttons, these quality-of-life improvements add that little bit of polish to an already great game.
+<figure class="image-preview image-preview--right">
 
 [![Link stands at a glowing Great Fairy fountain, with the remake's item shortcuts and button prompts visible.](./IMG_4017.jpeg)](./IMG_4017.jpeg)
+
+</figure>
+
+Between the two control sticks (the Nintendo 64 had one) and the ability to cycle through items with the L and R buttons, these quality-of-life improvements add that little bit of polish to an already great game.
 
 What matters is that this makes the game accessible to a new audience. It also lets players of the original Ocarina of Time bring what they've learned from modern games to one of their classic favourites.
 
@@ -108,9 +120,13 @@ When I think of some of the best games I've played, my memory tends to lose the 
 
 Remakes sometimes end up being reimaginings of the original (e.g., [Final Fantasy VII Remake][final-fantasy-vii-remake]), but this one is just a remake.
 
-When I started playing, I didn't know what to make of it. Did I just spend another $100 on a game that I already own, but with a fresh coat of paint? Was the original really _that_ good?
+<figure class="image-preview image-preview--left">
 
 [![Link, wearing a wooden mask, holds the blue ocarina with Navi floating nearby.](./IMG_4018.jpeg)](./IMG_4018.jpeg)
+
+</figure>
+
+When I started playing, I didn't know what to make of it. Did I just spend another $100 on a game that I already own, but with a fresh coat of paint? Was the original really _that_ good?
 
 The original Ocarina of Time was doing brand-new things in the world of 3D games. 3D games were _still new_ back in 1998 when it came out. Nintendo made this new way of making games work for all of us. Sure, there were some rough edges, but considering how new the tech was, it still holds up pretty well today.
 
@@ -118,7 +134,11 @@ I definitely remember Ocarina of Time fondly, but I've tried to play it a few ti
 
 The Ocarina of Time remake smooths out those rough edges, adds a fresh art style, and fills in the gaps my memory (or imagination) left behind. That leaves me with a great gaming experience, considering how fondly I and many others remember this game.
 
+<figure class="image-preview image-preview--center">
+
 [![Adult Princess Zelda clasps her hands, wearing a purple gown with ornate gold armour.](./IMG_4015.jpeg)](./IMG_4015.jpeg)
+
+</figure>
 
 ## Conclusion
 
@@ -130,7 +150,11 @@ A remake should feel the way we remember the original feeling, and that is what 
 
 This game is the standard by which I will rate all remakes moving forward.
 
+<figure class="image-preview image-preview--center">
+
 [![The End appears over a sepia-toned view of the castle courtyard.](./IMG_4013.jpeg)](./IMG_4013.jpeg)
+
+</figure>
 
 [zelda-notes]: https://www.nintendo.com/us/mobile-apps/nintendo-switch-app/zelda-notes/
 [zelda-central]: https://zeldacentral.com/
