@@ -28,7 +28,7 @@ There is no doubt that Ocarina of Time deserves its place in video game history.
 
 It turns out that what you do is remake the game as it was originally designed so you don't ruin what most believe to be great.
 
-![Young Princess Zelda introduces herself in the castle courtyard.](./IMG_4014.jpeg)
+[![Young Princess Zelda introduces herself in the castle courtyard.](./IMG_4014.jpeg)](./IMG_4014.jpeg)
 
 ## What I Didn't Like
 
@@ -52,7 +52,7 @@ And it did.
 
 Within minutes of enabling it, I managed to pinpoint which area had the skulltula I'd forgotten about. I went and gathered it to complete the collection.
 
-![Link holds up a golden Skulltula token as the game confirms he has collected all 100.](./IMG_4016.jpeg)
+[![Link holds up a golden Skulltula token as the game confirms he has collected all 100.](./IMG_4016.jpeg)](./IMG_4016.jpeg)
 
 #### So What's the Problem?
 
@@ -96,7 +96,7 @@ Although the original Ocarina of Time was and still is great, it doesn't reflect
 
 Between the two control sticks (the Nintendo 64 had one) and the ability to cycle through items with the L and R buttons, these quality-of-life improvements add that little bit of polish to an already great game.
 
-![Link stands at a glowing Great Fairy fountain, with the remake's item shortcuts and button prompts visible.](./IMG_4017.jpeg)
+[![Link stands at a glowing Great Fairy fountain, with the remake's item shortcuts and button prompts visible.](./IMG_4017.jpeg)](./IMG_4017.jpeg)
 
 What matters is that this makes the game accessible to a new audience. It also lets players of the original Ocarina of Time bring what they've learned from modern games to one of their classic favourites.
 
@@ -110,7 +110,7 @@ Remakes sometimes end up being reimaginings of the original (e.g., [Final Fantas
 
 When I started playing, I didn't know what to make of it. Did I just spend another $100 on a game that I already own, but with a fresh coat of paint? Was the original really _that_ good?
 
-![Link, wearing a wooden mask, holds the blue ocarina with Navi floating nearby.](./IMG_4018.jpeg)
+[![Link, wearing a wooden mask, holds the blue ocarina with Navi floating nearby.](./IMG_4018.jpeg)](./IMG_4018.jpeg)
 
 The original Ocarina of Time was doing brand-new things in the world of 3D games. 3D games were _still new_ back in 1998 when it came out. Nintendo made this new way of making games work for all of us. Sure, there were some rough edges, but considering how new the tech was, it still holds up pretty well today.
 
@@ -118,7 +118,7 @@ I definitely remember Ocarina of Time fondly, but I've tried to play it a few ti
 
 The Ocarina of Time remake smooths out those rough edges, adds a fresh art style, and fills in the gaps my memory (or imagination) left behind. That leaves me with a great gaming experience, considering how fondly I and many others remember this game.
 
-![Adult Princess Zelda clasps her hands, wearing a purple gown with ornate gold armour.](./IMG_4015.jpeg)
+[![Adult Princess Zelda clasps her hands, wearing a purple gown with ornate gold armour.](./IMG_4015.jpeg)](./IMG_4015.jpeg)
 
 ## Conclusion
 
@@ -130,7 +130,7 @@ A remake should feel the way we remember the original feeling, and that is what 
 
 This game is the standard by which I will rate all remakes moving forward.
 
-![The End appears over a sepia-toned view of the castle courtyard.](./IMG_4013.jpeg)
+[![The End appears over a sepia-toned view of the castle courtyard.](./IMG_4013.jpeg)](./IMG_4013.jpeg)
 
 [zelda-notes]: https://www.nintendo.com/us/mobile-apps/nintendo-switch-app/zelda-notes/
 [zelda-central]: https://zeldacentral.com/
