@@ -30,7 +30,7 @@ Use ordinary Markdown for images that should remain full-width. To opt an image 
 [![Describe the image](./photo.jpg)](./photo.jpg)
 ```
 
-Place the original beside the post's `index.md`. The linked image is a smaller inline preview and opens in a native dialog when clicked. Readers can close it with the Close button, Escape, or the backdrop, or open the original file directly. With JavaScript disabled, the image is still a normal link to the original. Links to unrelated destinations are not enhanced.
+Place the original beside the post's `index.md`. The linked image is a smaller inline preview and opens in a native dialog when clicked. The viewer uses available responsive WebP candidates at the enlarged display size; the original is the fallback. Readers can close it with the Close button beneath the image, Escape, or the backdrop. With JavaScript disabled, the image is still a normal link to the original. Links to unrelated destinations are not enhanced.
 
 For explicit alignment, wrap the same Markdown link in a standard HTML figure (leave the blank lines so Markdown is parsed inside):
 

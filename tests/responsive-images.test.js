@@ -7,7 +7,7 @@ import test from "node:test";
 import { load } from "cheerio";
 import sharp from "sharp";
 import { prepareResponsiveImages, readResponsiveManifest } from "../lib/responsive-images.js";
-import { enhanceBodyImages, prepareDisplayBanner, responsiveImage } from "../src/_lib/responsive-images.js";
+import { enhanceBodyImages, imageSizes, prepareDisplayBanner, responsiveImage } from "../src/_lib/responsive-images.js";
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const images = {
@@ -50,6 +50,35 @@ test("preparation preserves originals, bounds widths, reuses verified cache, and
   assert.notEqual(changed.images["/blog/example/banner.png"].variants[0].src, image.variants[0].src);
 });
 
+test("small self-linked post images qualify only when useful, and ordinary small images do not", async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), "preview-images-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const directory = path.join(root, "src/content/posts/articles/example");
+  await mkdir(directory, { recursive: true });
+  const width = 1024, height = 576;
+  const pixels = Buffer.alloc(width * height * 3);
+  for (let i = 0; i < pixels.length; i++) pixels[i] = (i * 13 + (i >> 7) * 11) % 256;
+  const original = await sharp(pixels, { raw: { width, height, channels: 3 } }).jpeg({ quality: 92 }).toBuffer();
+  const preview = "preview.jpg", ordinary = "ordinary.jpg", tiny = "tiny.png";
+  for (const filename of [preview, ordinary]) await writeFile(path.join(directory, filename), original);
+  await writeFile(path.join(directory, tiny), await sharp({ create: { width: 10, height: 10, channels: 3, background: "red" } }).png().toBuffer());
+  await writeFile(path.join(directory, "index.md"), [preview, tiny].map((filename) => `[![Example](./${filename})](./${filename})`).join("\n\n"));
+  const manifest = await prepareResponsiveImages(root);
+  assert.ok(original.length < manifest.settings.minimumBytes);
+  const route = `/blog/${path.basename(directory)}/${preview}`;
+  assert.deepEqual(Object.keys(manifest.images), [route]);
+  const image = manifest.images[route];
+  assert.ok(image.variants.some((variant) => variant.width < width));
+  for (const variant of image.variants) {
+    assert.ok(variant.width <= width);
+    assert.ok(original.length - variant.bytes >= manifest.settings.minimumPreviewSavingsBytes);
+    assert.ok((original.length - variant.bytes) / original.length >= manifest.settings.minimumPreviewSavingsRatio);
+  }
+  assert.deepEqual(await readFile(path.join(directory, preview)), original);
+  await writeFile(path.join(directory, "index.md"), `![Example](./${preview})`);
+  assert.deepEqual((await prepareResponsiveImages(root)).images, {}, "unused small-image derivatives are not advertised");
+});
+
 test("normalized banners keep the original source, alt text, credit, and IGDB fallback", () => {
   const banner = { src: "./banner.png", alt: "Meaningful artwork", credit: "Creator" };
   const data = { banner, page: { url: "/blog/example/" }, responsiveImages: images };
@@ -81,9 +110,20 @@ test("inline pictures preserve linked original assets and alt text, reserve spac
   assert.equal(enhanceBodyImages(html, "/blog/other/", images), html);
 });
 
+test("aligned previews advertise the smaller inline display sizes", () => {
+  for (const alignment of ["left", "right", "center"]) {
+    const html = `<section class="prose-content"><figure class="image-preview image-preview--${alignment}"><a href="./banner.png"><img src="./banner.png" alt="Artwork"></a></figure></section>`;
+    const $ = load(enhanceBodyImages(html, "/blog/example/", images));
+    assert.equal($("source").attr("sizes"), alignment === "center" ? imageSizes.preview : imageSizes.previewFloat);
+  }
+});
+
 test("built derivatives are valid smaller images and original asset URLs remain byte-for-byte intact", async () => {
   const manifest = await readResponsiveManifest();
   assert.ok(Object.keys(manifest.images).length > 0);
+  const expectedFiles = new Set(Object.values(manifest.images).flatMap((image) => image.variants.map((variant) => variant.src.slice("/assets/responsive/".length))));
+  const publishedFiles = (await readdir("_site/assets/responsive", { recursive: true })).filter((file) => file.endsWith(".webp")).map((file) => file.split(path.sep).join("/"));
+  assert.deepEqual(new Set(publishedFiles), expectedFiles, "only manifest-listed candidates are published");
   for (const [route, image] of Object.entries(manifest.images)) {
     assert.equal(digest(await readFile(path.join("_site", route))), image.sha256, route);
     for (const variant of image.variants) {

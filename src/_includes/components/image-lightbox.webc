@@ -1,10 +1,9 @@
 <dialog id="image-lightbox" class="image-lightbox" aria-label="Image preview">
+  <div class="image-lightbox-media"></div>
   <div class="image-lightbox-actions">
-    <a class="image-lightbox-original" target="_blank" rel="noopener">Open original</a>
     <form method="dialog">
       <button class="image-lightbox-close" type="submit" autofocus>Close</button>
     </form>
   </div>
-  <div class="image-lightbox-media"></div>
 </dialog>
 <script webc:keep src="/assets/image-lightbox.js" defer></script>
