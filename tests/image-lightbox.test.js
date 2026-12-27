@@ -122,6 +122,7 @@ test("ordinary links, modified clicks, and unavailable dialogs retain normal nav
 test("authored self-linked Markdown images render as original-file links with one WebC dialog", async () => {
   const sourceRoot = path.resolve("src/content/posts");
   let examples = 0;
+  const exercisedAlignments = new Set();
   for (const file of (await readdir(sourceRoot, { recursive: true })).filter((name) => name.endsWith("index.md"))) {
     const markdown = await readFile(path.join(sourceRoot, file), "utf8");
     const links = [...markdown.matchAll(/^\[!\[[^\]\n]+\]\((\.\/[^)\n]+)\)\]\(\1\)$/gm)];
@@ -129,6 +130,17 @@ test("authored self-linked Markdown images render as original-file links with on
     examples += links.length;
     const slug = path.basename(path.dirname(file));
     const $ = load(await readFile(path.join("_site", "blog", slug, "index.html"), "utf8"));
+    const figures = [...markdown.matchAll(/<figure class="image-preview image-preview--(left|right|center)">\s+\[!\[[^\]\n]+\]\((\.\/[^)\n]+)\)\]\(\2\)\s+<\/figure>/g)];
+    for (const [, alignment, src] of figures) {
+      exercisedAlignments.add(alignment);
+      const figure = $(`.prose-content > figure.image-preview.image-preview--${alignment}`).filter((_, node) => $(node).find("img").attr("src") === src);
+      assert.equal(figure.length, 1, `aligned figure for ${src}`);
+      assert.equal(figure.find("a").attr("href"), src);
+      assert.ok(figure.find("img").attr("alt")?.trim());
+      if (alignment !== "center") {
+        assert.equal(figure.next().prop("tagName"), "P", "following text can wrap beside the image");
+      }
+    }
     const dialog = $("dialog#image-lightbox");
     assert.equal(dialog.length, 1);
     assert.ok(dialog.attr("aria-label"));
@@ -141,6 +153,7 @@ test("authored self-linked Markdown images render as original-file links with on
       assert.ok(image.attr("alt")?.trim());
     }
   }
+  assert.deepEqual([...exercisedAlignments].sort(), ["center", "left", "right"]);
   assert.ok(examples > 0, "at least one authored example exercises the feature");
   assert.equal(await readFile(path.join("_site", "assets", "image-lightbox.js"), "utf8"), script);
 });

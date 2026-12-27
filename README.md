@@ -32,6 +32,20 @@ Use ordinary Markdown for images that should remain full-width. To opt an image 
 
 Place the original beside the post's `index.md`. The linked image is a smaller inline preview and opens in a native dialog when clicked. Readers can close it with the Close button, Escape, or the backdrop, or open the original file directly. With JavaScript disabled, the image is still a normal link to the original. Links to unrelated destinations are not enhanced.
 
+For explicit alignment, wrap the same Markdown link in a standard HTML figure (leave the blank lines so Markdown is parsed inside):
+
+```markdown
+<figure class="image-preview image-preview--left">
+
+[![Describe the image](./photo.jpg)](./photo.jpg)
+
+</figure>
+
+The article text continues here and wraps alongside the image.
+```
+
+Use `image-preview--left`, `image-preview--right`, or `image-preview--center` with the base `image-preview` class. Left and right previews float next to following paragraphs on screens 768px and wider (up to 42% of the text width); headings and subsequent aligned figures start below them. Centered previews occupy their own row, and on smaller screens all aligned previews stack and center. The figure alignment uses CSS, so it still works without JavaScript.
+
 ## Content distribution
 
 - YouTube descriptions should link to the corresponding article, gamelog, or talk.
