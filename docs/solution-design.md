@@ -33,7 +33,7 @@ Keep source-specific behavior in adapters or preparation code and give presentat
 
 ## Authored content and routes
 
-Documents are Markdown `index.md` files in the family directories below. Document-owned images are colocated and referenced as `./filename`. Posts and talks require `title` and an explicit publication `date`; static pages require `title`. Optional shared fields are `summary`, `updated`, `topics`, `redirectFrom`, `banner`, and family-supported `customData`. Banners require `src` and meaningful `alt`, with optional `credit`. Slugs derive from `page.fileSlug`; directory data derives layout, type, and collection tags.
+Documents are Markdown `index.md` files in the family directories below. Document-owned images are colocated and referenced as `./filename`. In post Markdown, authors opt into the image viewer by linking an image to its own colocated original, for example `[![Descriptive alt text](./photo.jpg)](./photo.jpg)`. Ordinary images and links to other destinations retain their normal behavior. Posts and talks require `title` and an explicit publication `date`; static pages require `title`. Optional shared fields are `summary`, `updated`, `topics`, `redirectFrom`, `banner`, and family-supported `customData`. Banners require `src` and meaningful `alt`, with optional `credit`. Slugs derive from `page.fileSlug`; directory data derives layout, type, and collection tags.
 
 | Family | Source under `src/content/` | Canonical detail route | Collections |
 | --- | --- | --- | --- |
@@ -61,6 +61,8 @@ Focused WebC layouts compose reusable components. The base shell supplies naviga
 The Blog index uses single-column cards, cropped banners, summary-or-introduction descriptions, and progressively enhanced, initially enabled family filters. Gamelog visual precedence is authored banner, IGDB artwork, IGDB screenshot, then accessible placeholder.
 
 Home features the newest video, article, gamelog, and talk in that tab order, with the video initially selected, a pause switch, and accessible manual controls. Reduced motion disables automatic cycling until explicitly started; keyboard focus within the feature pauses cycling, while hover does not. Featured content remains in independent recent-family sections. Dungeonlogs remain available through blog, topic, feed, and direct routes and receive no automatic home promotion.
+
+Post layouts include one reusable WebC image viewer with a native modal dialog. Linked local images retain their original anchor destination without JavaScript; the enhancement limits inline previews, opens the original on demand, offers an original-file link, and preserves keyboard access, Escape dismissal and focus return. This leaves the responsive image preparation and original asset URLs unchanged.
 
 Detail pages offer deterministic related content ranked by shared topics, family, recency, and canonical URL, plus chronological family navigation and archive/topic links. Repository-controlled discovery data adds devlog and studio pathways on relevant pages without rewriting migrated prose. Native sharing, canonical-link copying, and Bluesky, LinkedIn, and email links use untracked canonical URLs. Owner-generated campaign links validate the built page and use the existing campaign model.
 

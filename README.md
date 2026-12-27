@@ -22,6 +22,16 @@ A minimal Eleventy site using Markdown for content, WebC for components and layo
 - `pnpm new video "My video title" --youtube <url>` creates a video post with optional local thumbnail and supplementary links. Add `--fetch-youtube` to prefill metadata using `YOUTUBE_API_KEY`. See [video authoring](docs/video-posts.md) for details.
 - `pnpm campaign:links <canonical-url> [campaign]` emits validated YouTube, Bluesky, LinkedIn, and Instagram campaign URLs for a page in the current `_site` build. Visitor-facing share links always use the untracked canonical URL.
 
+## Expandable post images
+
+Use ordinary Markdown for images that should remain full-width. To opt an image into the reusable lightbox, link it to its own original file:
+
+```markdown
+[![Describe the image](./photo.jpg)](./photo.jpg)
+```
+
+Place the original beside the post's `index.md`. The linked image is a smaller inline preview and opens in a native dialog when clicked. Readers can close it with the Close button, Escape, or the backdrop, or open the original file directly. With JavaScript disabled, the image is still a normal link to the original. Links to unrelated destinations are not enhanced.
+
 ## Content distribution
 
 - YouTube descriptions should link to the corresponding article, gamelog, or talk.
