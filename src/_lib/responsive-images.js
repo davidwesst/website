@@ -3,6 +3,8 @@ import { load } from "cheerio";
 export const imageSizes = {
   detail: "(min-width: 1024px) 976px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)",
   body: "(min-width: 1024px) 784px, (min-width: 768px) calc(100vw - 160px), (min-width: 640px) calc(100vw - 104px), calc(100vw - 88px)",
+  preview: "(min-width: 768px) 576px, (min-width: 640px) min(576px, calc(100vw - 104px)), min(576px, calc(100vw - 88px))",
+  previewFloat: "(min-width: 1024px) 330px, (min-width: 768px) calc((100vw - 160px) * .42), (min-width: 640px) min(576px, calc(100vw - 104px)), min(576px, calc(100vw - 88px))",
   featured: "(min-width: 1152px) 663px, (min-width: 768px) calc(60vw - 28.8px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)",
   card: "auto, (min-width: 1024px) 736px, (min-width: 768px) calc(50vw - 40px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)",
 };
@@ -31,7 +33,13 @@ export function enhanceBodyImages(html, pageUrl, images) {
     if (!image) continue;
     img.attr({ width: image.width, height: image.height });
     img.wrap("<picture></picture>");
-    const source = $("<source>").attr({ type: "image/webp", srcset: image.srcset, sizes: imageSizes.body });
+    const anchor = img.closest("a");
+    const selfLinked = anchor.length && !anchor.attr("target") && !anchor.is("[download]") &&
+      !anchor.text().trim() && anchor.find("img").length === 1 &&
+      anchor.attr("href") === img.attr("src");
+    const floating = img.closest("figure.image-preview--left, figure.image-preview--right").length;
+    const sizes = selfLinked ? (floating ? imageSizes.previewFloat : imageSizes.preview) : imageSizes.body;
+    const source = $("<source>").attr({ type: "image/webp", srcset: image.srcset, sizes });
     img.before(source);
     changed = true;
   }

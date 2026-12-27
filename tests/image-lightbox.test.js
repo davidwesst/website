@@ -8,15 +8,18 @@ import { load } from "cheerio";
 
 const script = await readFile(new URL("../src/assets/image-lightbox.js", import.meta.url), "utf8");
 
-function scenario({ supported = true, failOpen = false } = {}) {
+function scenario({ supported = true, failOpen = false, responsive = false } = {}) {
   const origin = "https://example.test";
   const baseURI = `${origin}/blog/${randomUUID()}/`;
   const imagePath = `./${randomUUID()}.jpg`;
   const imageUrl = new URL(imagePath, baseURI).href;
   const alt = `Description ${randomUUID()}`;
+  const width = 1920, height = 1080;
+  const srcset = [384, 768, 1536].map((size) => `${origin}/assets/responsive/${randomUUID()}.webp ${size}w`).join(", ");
   const image = {
     currentSrc: `${origin}/assets/responsive/${randomUUID()}.webp`,
-    getAttribute: (name) => ({ src: imagePath, alt })[name],
+    getAttribute: (name) => ({ src: imagePath, alt, width: String(width), height: String(height) })[name],
+    parentElement: responsive ? { matches: (selector) => selector === "picture", querySelector: () => ({ getAttribute: () => srcset }) } : null,
   };
   function element() {
     const listeners = new Map();
@@ -52,11 +55,10 @@ function scenario({ supported = true, failOpen = false } = {}) {
     link({ attrs: ["target"] }),
   ];
   const media = { children: [], replaceChildren(...children) { this.children = children; } };
-  const original = element();
   const dialog = Object.assign(element(), {
     id: "image-lightbox",
     open: false,
-    querySelector: (selector) => selector === ".image-lightbox-media" ? media : original,
+    querySelector: (selector) => selector === ".image-lightbox-media" ? media : null,
     close() { this.open = false; this.emit("close"); },
   });
   if (supported) dialog.showModal = function () {
@@ -67,7 +69,7 @@ function scenario({ supported = true, failOpen = false } = {}) {
     baseURI,
     getElementById: () => dialog,
     querySelectorAll: () => [matching, ...ordinary],
-    createElement: () => ({}),
+    createElement: (tag) => ({ tag, children: [], append(...children) { this.children.push(...children); } }),
   };
   runInNewContext(script, { document, window: { location: { origin } }, URL });
   function click(node = matching, options = {}) {
@@ -75,14 +77,14 @@ function scenario({ supported = true, failOpen = false } = {}) {
     node.emit("click", event);
     return event.defaultPrevented;
   }
-  return { dialog, media, original, matching, ordinary, image, imageUrl, alt, click };
+  return { dialog, media, matching, ordinary, image, imageUrl, alt, click, width, height, srcset };
 }
 
-test("linked inline images open the original, not the responsive derivative, and restore focus on close", () => {
+test("linked inline images without optimized candidates use the original and restore focus on close", () => {
   const s = scenario();
   assert.equal(s.matching.attributes.get("aria-haspopup"), "dialog");
   assert.equal(s.matching.attributes.get("aria-controls"), s.dialog.id);
-  assert.equal(s.matching.attributes.get("aria-label"), `View full-size image: ${s.alt}`);
+  assert.equal(s.matching.attributes.get("aria-label"), `View enlarged image: ${s.alt}`);
   assert.ok(s.matching.classList.has("image-lightbox-trigger"));
   assert.equal(s.media.children.length, 0);
   assert.equal(s.click(), true);
@@ -90,14 +92,31 @@ test("linked inline images open the original, not the responsive derivative, and
   assert.equal(s.media.children[0].src, s.imageUrl);
   assert.notEqual(s.media.children[0].src, s.image.currentSrc);
   assert.equal(s.media.children[0].alt, s.alt);
-  assert.equal(s.original.href, s.imageUrl);
   s.dialog.emit("click", { target: s.media });
   assert.equal(s.dialog.open, true);
   s.dialog.emit("click", { target: s.dialog });
   assert.equal(s.dialog.open, false);
   assert.equal(s.media.children.length, 0);
-  assert.equal(s.original.href, undefined);
   assert.equal(s.matching.focused, true);
+});
+
+test("enlarged previews reuse optimized candidates with modal-specific sizing and original fallback", () => {
+  const s = scenario({ responsive: true });
+  assert.equal(s.media.children.length, 0);
+  assert.equal(s.click(), true);
+  const picture = s.media.children[0];
+  assert.equal(picture.tag, "picture");
+  const [source, img] = picture.children;
+  assert.equal(source.type, "image/webp");
+  assert.equal(source.srcset, s.srcset);
+  assert.match(source.sizes, /100vw/);
+  assert.match(source.sizes, /100vh/);
+  assert.equal(img.src, s.imageUrl);
+  assert.equal(img.width, s.width);
+  assert.equal(img.height, s.height);
+  assert.equal(img.alt, s.alt);
+  s.dialog.close();
+  assert.equal(s.media.children.length, 0);
 });
 
 test("ordinary links, modified clicks, and unavailable dialogs retain normal navigation", () => {
@@ -116,7 +135,6 @@ test("ordinary links, modified clicks, and unavailable dialogs retain normal nav
   const failed = scenario({ failOpen: true });
   assert.equal(failed.click(), false);
   assert.equal(failed.media.children.length, 0);
-  assert.equal(failed.original.href, undefined);
 });
 
 test("authored self-linked Markdown images render as original-file links with one WebC dialog", async () => {
@@ -145,7 +163,11 @@ test("authored self-linked Markdown images render as original-file links with on
     assert.equal(dialog.length, 1);
     assert.ok(dialog.attr("aria-label"));
     assert.equal(dialog.find("form[method=dialog] button[type=submit]").length, 1);
-    assert.equal(dialog.find("img").length, 0, "originals are not preloaded");
+    assert.equal(dialog.find("img").length, 0, "images are not preloaded");
+    assert.equal(dialog.find("button").length, 1);
+    assert.equal(dialog.find("a").length, 0);
+    assert.equal(dialog.children().first().hasClass("image-lightbox-media"), true);
+    assert.equal(dialog.children().last().hasClass("image-lightbox-actions"), true);
     assert.equal($("script[src='/assets/image-lightbox.js'][defer]").length, 1);
     for (const [, src] of links) {
       const image = $(".prose-content img").filter((_, img) => $(img).attr("src") === src).first();

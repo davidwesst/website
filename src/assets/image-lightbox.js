@@ -3,11 +3,10 @@
   if (typeof dialog?.showModal !== "function") return;
 
   const media = dialog.querySelector(".image-lightbox-media");
-  const original = dialog.querySelector(".image-lightbox-original");
   let trigger = null;
 
   // Standard linked Markdown images opt in when their link and original image
-  // point to the same local asset. Never use currentSrc (a responsive derivative).
+  // point to the same local asset. Use the responsive candidates when available.
   for (const link of document.querySelectorAll(".prose-content a[href]")) {
     if (link.hasAttribute("download") || link.hasAttribute("target") || link.textContent.trim()) continue;
     const images = link.querySelectorAll("img");
@@ -32,7 +31,7 @@
     link.classList.add("image-lightbox-trigger");
     link.setAttribute("aria-haspopup", "dialog");
     link.setAttribute("aria-controls", dialog.id);
-    link.setAttribute("aria-label", `View full-size image: ${alt}`);
+    link.setAttribute("aria-label", `View enlarged image: ${alt}`);
 
     link.addEventListener("click", (event) => {
       // Retain ordinary link behavior for modified clicks and unsupported cases.
@@ -41,14 +40,32 @@
 
       const fullImage = document.createElement("img");
       fullImage.alt = alt;
-      fullImage.src = source.href;
-      media.replaceChildren(fullImage);
-      original.href = source.href;
+      // Reuse the build's optimized candidates, but size them for the modal
+      // rather than the small inline preview. The original remains the fallback.
+      const inlineSource = image.parentElement?.matches("picture")
+        ? image.parentElement.querySelector("source[type='image/webp']") : null;
+      const srcset = inlineSource?.getAttribute("srcset");
+      const width = Number(image.getAttribute("width"));
+      const height = Number(image.getAttribute("height"));
+      if (srcset && width > 0 && height > 0) {
+        const picture = document.createElement("picture");
+        const optimized = document.createElement("source");
+        optimized.type = "image/webp";
+        optimized.srcset = srcset;
+        optimized.sizes = `min(${width}px, calc(100vw - 3.5rem), calc((100vh - 7rem) * ${width / height}))`;
+        fullImage.width = width;
+        fullImage.height = height;
+        picture.append(optimized, fullImage);
+        fullImage.src = source.href;
+        media.replaceChildren(picture);
+      } else {
+        fullImage.src = source.href;
+        media.replaceChildren(fullImage);
+      }
       try {
         dialog.showModal();
       } catch {
         media.replaceChildren();
-        original.removeAttribute("href");
         return;
       }
       trigger = link;
@@ -61,7 +78,6 @@
   });
   dialog.addEventListener("close", () => {
     media.replaceChildren();
-    original.removeAttribute("href");
     trigger?.focus({ preventScroll: true });
     trigger = null;
   });
