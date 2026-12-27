@@ -1,6 +1,6 @@
 ---
 title: "Pokémon Pokopia"
-date: 2026-12-13
+date: 2026-12-27
 redirectFrom:
   - /blog/gamelog/pokemon-pokopia/
 banner:
