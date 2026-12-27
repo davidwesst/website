@@ -68,9 +68,9 @@ As you go through each town, the expectation is that you will raise its environm
 
 ![The player inspects Hoothoot’s home in a grassy area surrounded by flowers and other Pokémon.](./IMG_4056.JPG)
 
-The environment level cap is level 20.
+The environment level cap is level 10.
 
-This means that there are 15 levels of additional content for you to build up and unlock after you complete the main content.
+This means that there are 5 levels of additional content for you to build up and unlock after you complete the main content.
 
 Again, I won't elaborate, but as you approach level 5, there are usually a couple of quests that get you to explore a whole other area of the town that you might not have explored yet, which opens your eyes to what else you can do in the area just before you open the door to the next one.
 
