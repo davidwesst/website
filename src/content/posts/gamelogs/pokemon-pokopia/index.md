@@ -3,6 +3,9 @@ title: "Pokémon Pokopia"
 date: 2026-12-13
 redirectFrom:
   - /blog/gamelog/pokemon-pokopia/
+banner:
+  src: ./IMG_4009.JPG
+  alt: "Pokémon Pokopia title screen with snapshots of Pokémon at night and cooking."
 customData:
   game:
     ids:
@@ -43,6 +46,8 @@ The soundtrack acts as the foundation for the chill vibe of this game, but it is
 
 Pokopia is a chill and relaxing experience all the way through. It's filled with positive energy and positive messaging on how we can work together to achieve a goal, no matter how difficult it seems. However, no matter how relaxed you get, there are still goals, purpose, and ambition woven into the game through the storyline.
 
+![The player character and a Pokémon wearing glasses celebrate together amid colourful confetti.](./IMG_4010.JPG)
+
 After a long day of working on a day job, managing family activities, and then working on my side project, the vibes Pokopia provided were exactly what I needed to decompress, catch my breath, and feel like I was doing something helpful.
 
 ### Goals, Plotline, and Lore
@@ -60,6 +65,8 @@ Now, why mention this? I mention it because this narrative arc is something that
 > Author's Note: For this section, I am NOT referring to the expansion pack (which I have yet to play).
 
 As you go through each town, the expectation is that you will raise its environment level to make it a better place to live for the Pokémon living in that area. It starts at level 1, and the plotline pushes you to get to level 5 before considering that area "complete enough."
+
+![The player inspects Hoothoot’s home in a grassy area surrounded by flowers and other Pokémon.](./IMG_4056.JPG)
 
 The environment level cap is level 20.
 
