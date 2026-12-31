@@ -22,6 +22,30 @@ A minimal Eleventy site using Markdown for content, WebC for components and layo
 - `pnpm new video "My video title" --youtube <url>` creates a video post with optional local thumbnail and supplementary links. Add `--fetch-youtube` to prefill metadata using `YOUTUBE_API_KEY`. See [video authoring](docs/video-posts.md) for details.
 - `pnpm campaign:links <canonical-url> [campaign]` emits validated YouTube, Bluesky, LinkedIn, and Instagram campaign URLs for a page in the current `_site` build. Visitor-facing share links always use the untracked canonical URL.
 
+## Expandable post images
+
+Use ordinary Markdown for images that should remain full-width. To opt an image into the reusable lightbox, link it to its own original file:
+
+```markdown
+[![Describe the image](./photo.jpg)](./photo.jpg)
+```
+
+Place the original beside the post's `index.md`. The linked image is a smaller inline preview and opens in a native dialog when clicked. The viewer uses available responsive WebP candidates at the enlarged display size; the original is the fallback. Readers can close it with the Close button beneath the image, Escape, or the backdrop. With JavaScript disabled, the image is still a normal link to the original. Links to unrelated destinations are not enhanced.
+
+For explicit alignment, wrap the same Markdown link in a standard HTML figure (leave the blank lines so Markdown is parsed inside):
+
+```markdown
+<figure class="image-preview image-preview--left">
+
+[![Describe the image](./photo.jpg)](./photo.jpg)
+
+</figure>
+
+The article text continues here and wraps alongside the image.
+```
+
+Use `image-preview--left`, `image-preview--right`, or `image-preview--center` with the base `image-preview` class. Left and right previews float next to following paragraphs on screens 768px and wider (up to 42% of the text width); headings and subsequent aligned figures start below them. Centered previews occupy their own row, and on smaller screens all aligned previews stack and center. The figure alignment uses CSS, so it still works without JavaScript.
+
 ## Content distribution
 
 - YouTube descriptions should link to the corresponding article, gamelog, or talk.
