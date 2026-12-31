@@ -1,6 +1,7 @@
 ---
 title: "Pokémon Pokopia"
 date: 2026-12-27
+description: "It's like Animal Crossing with quests, except I still want to play it-- even after rolling the credits on it."
 redirectFrom:
   - /blog/gamelog/pokemon-pokopia/
 banner:

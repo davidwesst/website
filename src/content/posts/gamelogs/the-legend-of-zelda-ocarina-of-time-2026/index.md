@@ -1,6 +1,7 @@
 ---
 title: "The Legend of Zelda: Ocarina of Time (2026)"
 date: 2026-12-28
+description: "This is the first remake I have played that feels like how I remember the original, despite it being a completely new game."
 redirectFrom:
   - /blog/gamelog/the-legend-of-zelda-ocarina-of-time-2026/
 banner:
@@ -157,5 +158,7 @@ This game is the standard by which I will rate all remakes moving forward.
 </figure>
 
 [zelda-notes]: https://www.nintendo.com/us/mobile-apps/nintendo-switch-app/zelda-notes/
+
 [zelda-central]: https://zeldacentral.com/
+
 [final-fantasy-vii-remake]: https://www.igdb.com/games/final-fantasy-vii-remake
