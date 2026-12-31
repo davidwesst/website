@@ -11,7 +11,7 @@ topics:
   - video
 banner:
   src: ./thumbnail.png
-  alt: "David Wesst at his microphone with a shelf of video games behind him"
+  alt: "David Wesst at Gate 5 in Project Passenger, beside the text How much polish do I need?"
 ---
 
 ## Studio Log — Iteration 10
